@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Maritime: Kenali Bentuk Kapal Penangkap Ikan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara maritim & game interaktif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Animasi Ombak Laut */
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes shipBobbing {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(-0.8deg); }
+            75% { transform: translateY(3px) rotate(0.8deg); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(-10vw); }
+            100% { transform: translateX(110vw); }
+        }
+
+        .wave-track {
+            display: flex;
+            width: 200%;
+            animation: waveMove 14s linear infinite;
+        }
+
+        .wave-track-slow {
+            display: flex;
+            width: 200%;
+            animation: waveMove 22s linear infinite reverse;
+        }
+
+        .ship-float {
+            animation: shipBobbing 4.5s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        .hotspot-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #fbbf24;
+            animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Mode Siluet Level 2 */
+        .ship-silhouette svg * {
+            fill: #0f172a !important;
+            stroke: #020617 !important;
+            transition: fill 0.5s ease, stroke 0.5s ease;
+        }
+        .ship-silhouette svg .water-foam {
+            opacity: 0.15 !important;
+        }
+
+        /* Tombol 3D Maritim */
+        .btn-maritime {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.25);
+        }
+        .btn-maritime:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25);
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(14, 116, 144, 0.08);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(14, 116, 144, 0.35);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 116, 144, 0.55);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-sky-100 via-cyan-50 to-blue-100 text-slate-800 min-h-screen flex flex-col relative">
+
+    <!-- Latar Belakang Langit & Ombak Laut Animasi -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Matahari / Cahaya Cakrawala -->
+        <div id="sky-backdrop" class="absolute inset-0 bg-gradient-to-b from-sky-300/40 via-cyan-100/30 to-blue-200/40 transition-colors duration-700"></div>
+        
+        <!-- Awan Dekoratif -->
+        <svg class="absolute top-12 left-0 w-36 h-16 text-white/60" style="animation: floatCloud 55s linear infinite;" viewBox="0 0 120 50" fill="currentColor">
+            <path d="M25,40 L95,40 C106,40 115,32 115,22 C115,13 107,6 98,6 C95,6 92,7 89,8 C84,3 76,0 67,0 C53,0 41,9 38,21 C36,20 33,20 30,20 C19,20 10,25 10,31 C10,36 17,40 25,40 Z"/>
+        </svg>
+        <svg class="absolute top-28 left-0 w-28 h-12 text-white/40" style="animation: floatCloud 72s linear infinite; animation-delay: -20s;" viewBox="0 0 120 50" fill="currentColor">
+            <path d="M25,40 L95,40 C106,40 115,32 115,22 C115,13 107,6 98,6 C95,6 92,7 89,8 C84,3 76,0 67,0 C53,0 41,9 38,21 C36,20 33,20 30,20 C19,20 10,25 10,31 C10,36 17,40 25,40 Z"/>
+        </svg>
+
+        <!-- Ombak Lapis Belakang -->
+        <div class="absolute bottom-0 left-0 right-0 h-36 opacity-45">
+            <div class="wave-track-slow h-full">
+                <svg class="w-1/2 h-full text-cyan-500" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                    <path d="M0,40 C200,90 400,-10 600,40 C800,90 1000,-10 1200,40 L1200,120 L0,120 Z"/>
+                </svg>
+                <svg class="w-1/2 h-full text-cyan-500" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                    <path d="M0,40 C200,90 400,-10 600,40 C800,90 1000,-10 1200,40 L1200,120 L0,120 Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Ombak Lapis Depan -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 opacity-60">
+            <div class="wave-track h-full">
+                <svg class="w-1/2 h-full text-blue-600" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                    <path d="M0,50 C150,10 350,90 600,50 C850,10 1050,90 1200,50 L1200,120 L0,120 Z"/>
+                </svg>
+                <svg class="w-1/2 h-full text-blue-600" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                    <path d="M0,50 C150,10 350,90 600,50 C850,10 1050,90 1200,50 L1200,120 L0,120 Z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navigasi Utama -->
+    <header class="relative z-20 bg-white/85 backdrop-blur-md border-b border-cyan-200/80 shadow-sm sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Judul -->
+            <button onclick="switchView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <!-- Ikon Kemudi Kapal SVG -->
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="7"/>
+                        <circle cx="12" cy="12" r="2"/>
+                        <line x1="12" y1="2" x2="12" y2="5"/>
+                        <line x1="12" y1="19" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="5" y2="12"/>
+                        <line x1="19" y1="12" x2="22" y2="12"/>
+                        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/>
+                        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+                        <line x1="19.07" y1="4.93" x2="16.95" y2="7.05"/>
+                        <line x1="7.05" y1="16.95" x2="4.93" y2="19.07"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700 block">Edukasi Perikanan Tangkap</span>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Nusantara Maritime</h1>
+                </div>
+            </button>
+
+            <!-- Tombol Navigasi Mode & Suara -->
+            <div class="flex items-center gap-2">
+                <button id="nav-home" onclick="switchView('home')" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-cyan-50 hover:text-cyan-800 transition-colors hidden sm:inline-flex items-center gap-1.5">
+                    <span>🏠</span> Beranda
+                </button>
+                <button id="nav-learn" onclick="switchView('learn')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-cyan-50 text-cyan-800 hover:bg-cyan-100 border border-cyan-200 transition-colors inline-flex items-center gap-1.5">
+                    <span>🧭</span> Ensiklopedia
+                </button>
+                <button id="nav-quiz" onclick="switchView('quiz-menu')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-400 text-slate-900 hover:bg-amber-300 border border-amber-500/40 shadow-sm transition-colors inline-flex items-center gap-1.5">
+                    <span>🏆</span> Tantangan
+                </button>
+                <button id="btn-sound" onclick="toggleSound()" title="Suara Efek" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Toggle Suara">
+                    <span id="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama Aplikasi -->
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+        <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+        <section id="view-home" class="my-auto flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-cyan-200 shadow-sm text-cyan-800 text-xs sm:text-sm font-bold mb-5">
+                <span>🇮🇩</span> Jelajahi Kekayaan Armada Perikanan Indonesia
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-bold text-slate-900 max-w-3xl leading-tight mb-4">
+                Kenali Bentuk & Ciri Khas <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Kapal Penangkap Ikan</span>
+            </h2>
+
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+                Pelajari arsitektur lambung, letak anjungan (<em>wheelhouse</em>), serta alat tangkap khas 6 armada perikanan utama di perairan Nusantara melalui ilustrasi interaktif dan kuis identifikasi visual!
+            </p>
+
+            <!-- Kartu Pilihan Mode Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl mb-10">
+                <!-- Kartu Mode Belajar -->
+                <div onclick="switchView('learn')" class="cursor-pointer group bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border-2 border-cyan-200 hover:border-cyan-500 shadow-lg hover:shadow-xl transition-all text-left flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                            🧭
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-600">Mode Eksplorasi</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-2">Ensiklopedia Kapal</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Amati 6 jenis kapal penangkap ikan secara detail. Klik titik-titik interaktif (<em>hotspots</em>) pada bagian haluan, anjungan, dek kerja, hingga alat tangkapnya.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center justify-center w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold btn-maritime">
+                        Mulai Belajar Bentuk Kapal →
+                    </div>
+                </div>
+
+                <!-- Kartu Mode Tantangan -->
+                <div onclick="switchView('quiz-menu')" class="cursor-pointer group bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border-2 border-amber-200 hover:border-amber-500 shadow-lg hover:shadow-xl transition-all text-left flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                            ⚓
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Mode Game Kuis</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-2">Tantangan Nakhoda</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Uji ketajaman matamu dalam 3 level menantang: Identifikasi Visual, Tebak Siluet Senja Berkabus, dan Studi Kasus Operasi Penangkapan!
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center justify-center w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 font-bold btn-maritime">
+                        Mainkan Tantangan Sekarang →
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pratinjau Mini 6 Kapal -->
+            <div class="w-full max-w-4xl bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border border-white shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Armada Kapal yang Akan Dipelajari</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5" id="home-ship-pills">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ENSIKLOPEDIA & EKSPLORASI ==================== -->
+        <section id="view-learn" class="hidden flex-col gap-5">
+            <!-- Tab Pemilih Jenis Kapal -->
+            <div class="bg-white/90 backdrop-blur-md p-2 rounded-2xl border border-cyan-200 shadow-sm overflow-x-auto">
+                <div id="learn-ship-tabs" class="flex items-center gap-2 min-w-max">
+                    <!-- Tab kapal dirender lewat JS -->
+                </div>
+            </div>
+
+            <!-- Grid Utama: Kanvas Kapal Interaktif + Panel Informasi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri: Panggung Ilustrasi SVG + Hotspots -->
+                <div class="lg:col-span-7 bg-gradient-to-b from-sky-200 via-cyan-100 to-blue-500 rounded-3xl border-2 border-white shadow-xl overflow-hidden relative flex flex-col">
+                    <!-- Header Kanvas -->
+                    <div class="p-4 sm:p-5 flex items-center justify-between z-10">
+                        <div>
+                            <span id="learn-ship-badge" class="inline-block px-3 py-1 rounded-full bg-white/90 text-cyan-800 text-xs font-extrabold tracking-wide shadow-sm">
+                                Pukat Cincin
+                            </span>
+                            <h2 id="learn-ship-title" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                                Kapal Purse Seine
+                            </h2>
+                        </div>
+                        <div class="bg-white/85 backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 border border-white shadow-sm hidden sm:block">
+                            💡 Klik titik kuning berdenyut pada kapal
+                        </div>
+                    </div>
+
+                    <!-- Area Tampilan SVG Kapal + Hotspots -->
+                    <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center px-3 sm:px-6 pb-8 pt-2">
+                        <!-- Garis Horizon Laut -->
+                        <div class="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-b from-blue-500/80 to-blue-700/95 border-t-2 border-white/60"></div>
+
+                        <!-- Container Kapal & Hotspot -->
+                        <div id="learn-ship-stage" class="relative w-full max-w-[620px] aspect-[16/10] ship-float z-10">
+                            <!-- SVG Kapal di-inject di sini -->
+                            <div id="learn-svg-container" class="w-full h-full drop-shadow-xl"></div>
+                            <!-- Layer Hotspot di-inject di sini -->
+                            <div id="learn-hotspots-layer" class="absolute inset-0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Cepat Sebelumnya / Berikutnya -->
+                    <div class="bg-blue-900/90 backdrop-blur-md text-white px-4 py-3 flex items-center justify-between z-10">
+                        <button onclick="prevLearnShip()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold transition-colors">
+                            ← Kapal Sebelumnya
+                        </button>
+                        <span id="learn-counter" class="text-xs font-bold text-cyan-200">1 dari 6 Armada</span>
+                        <button onclick="nextLearnShip()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold transition-colors">
+                            Kapal Berikutnya →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Detail Hotspot & Karakteristik Kapal -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Kartu Detail Hotspot yang Sedang Dipilih -->
+                    <div id="hotspot-detail-card" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-300 shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                                📍 Bagian Terpilih
+                            </span>
+                            <span id="hotspot-index-badge" class="text-xs font-bold text-slate-400">Titik 1 / 4</span>
+                        </div>
+                        <h3 id="hotspot-title" class="text-xl font-bold text-slate-900 mb-2">
+                            Anjungan (Wheelhouse) di Depan
+                        </h3>
+                        <p id="hotspot-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                            Penjelasan detail bagian kapal akan muncul di sini saat titik diklik.
+                        </p>
+                        <!-- Tombol Pil Hotspot untuk kemudahan akses di HP -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <span class="text-xs font-bold text-slate-400 block mb-2">Pilih Bagian Kapal:</span>
+                            <div id="hotspot-pills" class="flex flex-wrap gap-1.5">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Ringkasan Arsitektur & Operasi Kapal -->
+                    <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-cyan-200 shadow-md">
+                        <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <span>📋</span> Karakteristik Utama Armada
+                        </h4>
+                        <p id="learn-ship-overview" class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Deskripsi umum kapal.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-cyan-50/80 p-3 rounded-2xl border border-cyan-100">
+                                <span class="text-cyan-700 font-bold block mb-0.5">🐟 Target Tangkapan</span>
+                                <span id="learn-ship-target" class="text-slate-800 font-semibold">Cakalang, Tongkol, Layang</span>
+                            </div>
+                            <div class="bg-blue-50/80 p-3 rounded-2xl border border-blue-100">
+                                <span class="text-blue-700 font-bold block mb-0.5">🏗️ Posisi Anjungan</span>
+                                <span id="learn-ship-bridge" class="text-slate-800 font-semibold">Haluan / Tengah-Depan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: MENU PILIH LEVEL TANTANGAN ==================== -->
+        <section id="view-quiz-menu" class="hidden my-auto flex-col items-center">
+            <div class="text-center max-w-2xl mb-8">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    Arena Uji Kemampuan Maritim
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">Pilih Level Tantangan</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Setiap level terdiri dari <strong>6 soal</strong> dengan <strong>3 nyawa (hati)</strong>. Jawab beruntun untuk mengaktifkan <em>Combo Streak</em> dan meraih gelar Nakhoda tertinggi!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+                <!-- Level 1 -->
+                <div class="bg-white/95 rounded-3xl p-6 border-2 border-emerald-200 hover:border-emerald-500 shadow-lg flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">LEVEL 1 • KADET</span>
+                            <span class="text-2xl">👁️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Identifikasi Visual</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Amati ilustrasi kapal penangkap ikan secara utuh berwarna beserta petunjuk ciri fisiknya, lalu pilih nama jenis kapal yang tepat.
+                        </p>
+                    </div>
+                    <button onclick="startQuiz(1)" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold btn-maritime">
+                        Mulai Level 1
+                    </button>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="bg-white/95 rounded-3xl p-6 border-2 border-indigo-200 hover:border-indigo-500 shadow-lg flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">LEVEL 2 • PERWIRA</span>
+                            <span class="text-2xl">🌅</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Mode Siluet Senja</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Kapal muncul sebagai bayangan gelap di tengah kabut senja! Kenali profil lambung, menara, dan struktur luarnya tanpa melihat warna.
+                        </p>
+                    </div>
+                    <button onclick="startQuiz(2)" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold btn-maritime">
+                        Mulai Level 2
+                    </button>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="bg-white/95 rounded-3xl p-6 border-2 border-amber-300 hover:border-amber-500 shadow-lg flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">LEVEL 3 • NAKHODA</span>
+                            <span class="text-2xl">🧭</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Cocokkan Ciri & Fungsi</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Analisis studi kasus operasi penangkapan dan spesies ikan target di lapangan, lalu tentukan armada kapal yang paling sesuai!
+                        </p>
+                    </div>
+                    <button onclick="startQuiz(3)" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold btn-maritime">
+                        Mulai Level 3
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ARENA BERMAIN KUIS ==================== -->
+        <section id="view-quiz-play" class="hidden flex-col gap-5 max-w-4xl w-full mx-auto">
+            <!-- HUD Status Game: Level, Nyawa, Skor, Combo -->
+            <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:px-6 border border-cyan-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('quiz-menu')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                        ✕ Keluar
+                    </button>
+                    <div>
+                        <span id="quiz-level-badge" class="text-xs font-extrabold uppercase text-cyan-700 block">Level 1 • Identifikasi Visual</span>
+                        <span id="quiz-progress-text" class="text-sm font-bold text-slate-800">Soal 1 dari 6</span>
+                    </div>
+                </div>
+
+                <!-- Indikator Nyawa & Skor -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <!-- Combo Badge -->
+                    <div id="quiz-combo-badge" class="hidden px-3 py-1 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-extrabold animate-bounce">
+                        🔥 Combo x2!
+                    </div>
+
+                    <!-- Nyawa (3 Hati) -->
+                    <div class="flex items-center gap-1" id="quiz-lives-container" title="Sisa Nyawa">
+                        <span class="text-xl">❤️</span>
+                        <span class="text-xl">❤️</span>
+                        <span class="text-xl">❤️</span>
+                    </div>
+
+                    <!-- Skor -->
+                    <div class="bg-blue-50 px-3.5 py-1.5 rounded-xl border border-blue-200 text-right">
+                        <span class="text-[10px] font-extrabold uppercase text-blue-600 block leading-none">Skor</span>
+                        <span id="quiz-score-text" class="text-lg font-extrabold text-slate-900 leading-tight">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Soal Visual / Studi Kasus -->
+            <div class="bg-white/95 rounded-3xl border-2 border-white shadow-xl overflow-hidden">
+                <!-- Panggung Visual Kapal (Untuk Level 1 & Level 2) -->
+                <div id="quiz-visual-stage" class="relative w-full bg-gradient-to-b from-sky-200 via-cyan-100 to-blue-500 p-4 sm:p-6 flex flex-col items-center justify-center transition-all duration-500">
+                    <!-- Kabut Senja untuk Level 2 -->
+                    <div id="quiz-fog-overlay" class="hidden absolute inset-0 bg-gradient-to-b from-amber-900/45 via-slate-800/40 to-slate-900/75 pointer-events-none z-10"></div>
+                    
+                    <div id="quiz-ship-wrapper" class="relative w-full max-w-[460px] aspect-[16/9] ship-float z-20">
+                        <div id="quiz-svg-container" class="w-full h-full drop-shadow-xl"></div>
+                    </div>
+
+                    <div class="mt-2 z-20 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-xs sm:text-sm font-bold text-slate-800 shadow-sm text-center" id="quiz-visual-hint">
+                        Petunjuk ciri fisik kapal muncul di sini
+                    </div>
+                </div>
+
+                <!-- Panggung Studi Kasus (Khusus Level 3) -->
+                <div id="quiz-case-stage" class="hidden bg-gradient-to-br from-blue-900 via-cyan-900 to-slate-900 text-white p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold mb-3">
+                        <span>📋</span> Laporan Operasi Penangkapan
+                    </div>
+                    <h3 id="quiz-case-title" class="text-xl sm:text-2xl font-bold mb-3 text-white">
+                        Studi Kasus Operasi Laut
+                    </h3>
+                    <p id="quiz-case-desc" class="text-cyan-100 text-sm sm:text-base leading-relaxed bg-white/10 p-4 rounded-2xl border border-white/15">
+                        Deskripsi studi kasus operasi kapal.
+                    </p>
+                </div>
+
+                <!-- Pertanyaan & 4 Pilihan Jawaban -->
+                <div class="p-5 sm:p-7">
+                    <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 mb-4 text-center">
+                        Jenis kapal penangkap ikan apakah yang ditunjukkan di atas?
+                    </h3>
+
+                    <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- 4 Tombol Pilihan dirender JS -->
+                    </div>
+
+                    <!-- Panel Umpan Balik Edukatif Setelah Menjawab -->
+                    <div id="quiz-feedback-panel" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-2 transition-all">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="text-2xl sm:text-3xl shrink-0">✅</div>
+                            <div class="flex-1">
+                                <h4 id="feedback-heading" class="font-bold text-base sm:text-lg mb-1">Tepat Sekali!</h4>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700">
+                                    Penjelasan edukatif ciri bentuk kapal.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button id="btn-next-question" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm btn-maritime">
+                                Lanjut Soal Berikutnya →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: RINGKASAN HASIL AKHIR ==================== -->
+        <section id="view-quiz-result" class="hidden my-auto max-w-2xl w-full mx-auto">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border-2 border-amber-300 shadow-2xl text-center">
+                <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-4xl shadow-lg mb-4">
+                    🎖️
+                </div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Gelar Maritim Diraih</span>
+                <h2 id="result-rank-title" class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1 mb-2">
+                    Nakhoda Ulung Nusantara
+                </h2>
+                <p id="result-rank-desc" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-6">
+                    Luar biasa! Kamu menguasai pengenalan struktur dan alat tangkap kapal perikanan dengan sangat akurat.
+                </p>
+
+                <!-- Statistik Hasil -->
+                <div class="grid grid-cols-3 gap-3 mb-7">
+                    <div class="bg-blue-50 p-3.5 rounded-2xl border border-blue-100">
+                        <span class="text-xs font-bold text-blue-600 block">Total Skor</span>
+                        <span id="result-final-score" class="text-2xl font-extrabold text-slate-900">600</span>
+                    </div>
+                    <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-100">
+                        <span class="text-xs font-bold text-emerald-600 block">Jawaban Benar</span>
+                        <span id="result-correct-count" class="text-2xl font-extrabold text-slate-900">6/6</span>
+                    </div>
+                    <div class="bg-orange-50 p-3.5 rounded-2xl border border-orange-100">
+                        <span class="text-xs font-bold text-orange-600 block">Max Combo</span>
+                        <span id="result-max-combo" class="text-2xl font-extrabold text-slate-900">x6</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Akhir -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="retryCurrentLevel()" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold btn-maritime">
+                        🔄 Ulangi Level Ini
+                    </button>
+                    <button onclick="switchView('quiz-menu')" class="px-6 py-3.5 rounded-2xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold btn-maritime">
+                        🧭 Pilih Level Lain
+                    </button>
+                    <button onclick="switchView('learn')" class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">
+                        📖 Buka Ensiklopedia
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Singkat -->
+    <footer class="relative z-10 text-center py-4 px-4 text-xs text-slate-600/90 font-medium">
+        Nusantara Maritime • Media Edukasi Pengenalan Armada Perikanan Tangkap Indonesia
+    </footer>
+
+    <!-- ==================== SCRIPT LOGIKA & DATA SVG ==================== -->
+    <script>
+        // ==========================================
+        // 1. DATABASE KAPAL & ILUSTRASI SVG AKURAT
+        // ==========================================
+        const SHIPS_DATA = [
+            {
+                id: 'purse_seine',
+                name: 'Kapal Purse Seine',
+                localName: 'Kapal Pukat Cincin',
+                badge: 'Pukat Cincin',
+                bridgePos: 'Haluan / Tengah-Depan',
+                targetFish: 'Cakalang, Tongkol, Layang, Kembung',
+                overview: 'Kapal penangkap ikan pelagis bergerombol dengan ciri khas anjungan di bagian depan/tengah, dek belakang luas untuk menumpuk jaring pukat cincin, derek (power block) untuk menarik jaring, serta perahu pembantu (skiff boat) di buritan.',
+                clue: 'Memiliki anjungan di depan, derek gantung (power block) di tengah-belakang, tumpukan jaring besar, dan sekoci kecil (skiff) di buritan.',
+                caseStudy: {
+                    title: 'Operasi Pelagis Bergerombol & Melingkari Gerombolan Ikan',
+                    desc: 'Sebuah armada mencari gerombolan ikan tongkol dan layang di permukaan laut. Saat gerombolan ditemukan, sebuah sekoci kecil (skiff boat) diturunkan dari buritan untuk menahan ujung jaring sementara kapal induk melingkari ikan dengan cepat lalu menarik tali kolor menggunakan power block.'
+                },
+                hotspots: [
+                    {
+                        x: 27, y: 42,
+                        title: 'Anjungan (Wheelhouse) di Depan',
+                        desc: 'Posisi anjungan ditempatkan di bagian depan hingga tengah-depan kapal. Tujuannya agar ruang dek belakang sepenuhnya bebas dan luas untuk menampung volume jaring pukat cincin yang sangat besar.'
+                    },
+                    {
+                        x: 53, y: 24,
+                        title: 'Tiang Utama & Power Block (Derek Jaring)',
+                        desc: 'Tiang agung dilengkapi boom dan katrol hidrolik (power block) untuk menarik dan mengangkat jaring pukat cincin yang berat dari laut ke atas dek kerja.'
+                    },
+                    {
+                        x: 74, y: 58,
+                        title: 'Dek Kerja Luas & Tumpukan Jaring',
+                        desc: 'Area buritan yang datar dan luas tempat menyusun lipatan jaring pukat cincin beserta pelampung-pelampungnya agar siap ditebar kembali dengan cepat.'
+                    },
+                    {
+                        x: 90, y: 50,
+                        title: 'Skiff Boat (Perahu Pembantu) di Buritan',
+                        desc: 'Ciri paling khas kapal purse seine modern! Perahu kecil bertenaga besar ini digantung atau ditarik di buritan untuk menahan ujung jaring saat proses pelingkaran gerombolan ikan.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tiang Utama & Boom Derek -->
+                    <line x1="295" y1="185" x2="295" y2="48" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="295" y1="62" x2="295" y2="45" stroke="#ef4444" stroke-width="4"/>
+                    <!-- Boom Miring ke Belakang -->
+                    <line x1="295" y1="88" x2="395" y2="122" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Tali Derek & Power Block -->
+                    <line x1="295" y1="54" x2="395" y2="122" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 2"/>
+                    <circle cx="392" cy="128" r="10" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="392" cy="128" r="4" fill="#1e293b"/>
+
+                    <!-- Anjungan (Wheelhouse) di Depan-Tengah -->
+                    <rect x="135" y="138" width="98" height="47" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="148" y="104" width="72" height="36" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <!-- Atap Anjungan & Radar -->
+                    <rect x="142" y="99" width="84" height="6" rx="2" fill="#0284c7" stroke="#1e293b" stroke-width="2"/>
+                    <line x1="184" y1="99" x2="184" y2="75" stroke="#1e293b" stroke-width="3"/>
+                    <rect x="172" y="78" width="24" height="4" rx="2" fill="#f59e0b"/>
+                    <!-- Jendela Anjungan -->
+                    <rect x="155" y="112" width="16" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="176" y="112" width="16" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="197" y="112" width="14" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Cerobong Asap -->
+                    <rect x="242" y="128" width="18" height="57" rx="3" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="242" y="136" width="18" height="8" fill="#ffffff"/>
+
+                    <!-- Tumpukan Jaring Pukat Cincin & Pelampung di Dek Belakang -->
+                    <path d="M365,185 Q410,145 465,152 Q505,158 510,185 Z" fill="#15803d" stroke="#052e16" stroke-width="2.5"/>
+                    <path d="M380,175 Q425,155 480,168" fill="none" stroke="#86efac" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <!-- Pelampung Kuning di Atas Jaring -->
+                    <circle cx="385" cy="158" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <circle cx="405" cy="151" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <circle cx="426" cy="149" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <circle cx="447" cy="151" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <circle cx="468" cy="155" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+
+                    <!-- Lambung Kapal Utama (Haluan Kiri, Buritan Kanan) -->
+                    <path d="M42,175 L125,185 L525,185 L535,232 L78,232 C58,215 48,195 42,175 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Garis Putih & Lunas Merah -->
+                    <path d="M46,186 L527,192 L529,199 L51,194 Z" fill="#ffffff"/>
+                    <path d="M72,222 L534,222 L536,236 L80,236 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Skiff Boat (Sekoci Pembantu) di Buritan Kanan -->
+                    <g transform="translate(505, 152) rotate(-14)">
+                        <path d="M0,18 L68,18 L60,34 L8,34 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                        <rect x="22" y="10" width="18" height="8" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- Buih Air Laut -->
+                    <path class="water-foam" d="M35,235 Q150,228 300,236 T560,234" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'longline',
+                name: 'Kapal Longline',
+                localName: 'Kapal Rawai Tuna',
+                badge: 'Rawai Tuna',
+                bridgePos: 'Buritan / Belakang',
+                targetFish: 'Tuna Sirip Kuning, Tuna Mata Besar, Albakora',
+                overview: 'Kapal penangkap tuna samudra berlambung ramping untuk kecepatan jelajah tinggi. Anjungannya berada di belakang/tengah sehingga dek depan sangat panjang dan terbuka untuk menempatkan mesin penarik tali (line hauler) serta keranjang tali pancing ribuan meter.',
+                clue: 'Lambung ramping memanjang, anjungan berada di bagian belakang, sedangkan dek depan terbuka panjang dengan mesin penarik tali (line hauler) dan pelampung bola.',
+                caseStudy: {
+                    title: 'Penangkapan Tuna Samudra di Laut Dalam dengan Tali Panjang',
+                    desc: 'Kapal ini menebar tali utama (main line) sepanjang puluhan kilometer yang dilengkapi ratusan mata pancing berumpan dan pelampung bola penanda di permukaan. Saat penarikan (hauling), mesin penarik tali di dek depan menggulung tali secara otomatis.'
+                },
+                hotspots: [
+                    {
+                        x: 20, y: 54,
+                        title: 'Haluan Ramping & Tajam',
+                        desc: 'Desain haluan kapal rawai tuna dibuat ramping dan tajam untuk membelah ombak samudra lepas dengan efisien saat mengejar daerah penangkapan tuna.'
+                    },
+                    {
+                        x: 42, y: 53,
+                        title: 'Dek Depan Panjang & Line Hauler',
+                        desc: 'Dek depan terbuka sangat panjang untuk aktivitas pengaturan tali pancing, pemasangan umpan, serta pengoperasian mesin penarik tali otomatis (line hauler).'
+                    },
+                    {
+                        x: 61, y: 52,
+                        title: 'Pelampung Bola & Keranjang Tali',
+                        desc: 'Deretan pelampung bola berwarna cerah (oranye/kuning) dan boks penyimpanan tali utama yang tertata rapi di sepanjang sisi dek kerja.'
+                    },
+                    {
+                        x: 79, y: 40,
+                        title: 'Anjungan (Wheelhouse) di Belakang',
+                        desc: 'Berbeda dengan purse seine atau trawler, anjungan kapal longline umumnya terletak di bagian belakang (buritan) agar kru di dek depan mudah diawasi oleh nakhoda.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tiang Sinyal Depan -->
+                    <line x1="125" y1="185" x2="125" y2="108" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="115" y1="122" x2="135" y2="122" stroke="#334155" stroke-width="3"/>
+
+                    <!-- Line Hauler (Mesin Penarik Tali) di Dek Depan -->
+                    <rect x="225" y="164" width="22" height="21" rx="3" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+                    <circle cx="236" cy="160" r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Boks Tali & Pelampung Bola Rawai di Dek Tengah -->
+                    <rect x="275" y="167" width="44" height="18" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                    <rect x="325" y="167" width="44" height="18" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                    <!-- Pelampung Bola Oranye -->
+                    <circle cx="385" cy="175" r="9" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+                    <circle cx="404" cy="175" r="9" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+
+                    <!-- Anjungan (Wheelhouse) di Bagian Belakang -->
+                    <rect x="422" y="138" width="95" height="47" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="434" y="105" width="68" height="35" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="428" y="100" width="80" height="6" rx="2" fill="#0f766e" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Tiang Radar Anjungan -->
+                    <line x1="468" y1="100" x2="468" y2="72" stroke="#1e293b" stroke-width="3"/>
+                    <line x1="454" y1="80" x2="482" y2="80" stroke="#f59e0b" stroke-width="3"/>
+                    <!-- Jendela Anjungan -->
+                    <rect x="441" y="113" width="15" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="461" y="113" width="15" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="481" y="113" width="14" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Cerobong Belakang -->
+                    <rect x="502" y="118" width="14" height="22" rx="2" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Lambung Kapal Ramping Memanjang -->
+                    <path d="M35,172 L135,185 L540,185 L546,230 L85,230 C60,212 45,192 35,172 Z" fill="#0f766e" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M40,183 L541,191 L542,197 L46,190 Z" fill="#ffffff"/>
+                    <path d="M78,221 L545,221 L547,234 L86,234 Z" fill="#b91c1c" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Buih Air -->
+                    <path class="water-foam" d="M28,234 Q165,227 315,235 T565,233" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'pole_and_line',
+                name: 'Kapal Pole and Line',
+                localName: 'Kapal Huhate',
+                badge: 'Huhate (Pancing Galah)',
+                bridgePos: 'Tengah-Belakang',
+                targetFish: 'Cakalang (Skipjack Tuna) & Tuna Muda',
+                overview: 'Kapal khas Indonesia Timur (seperti Bitung dan Sorong) untuk menangkap cakalang. Ciri paling mencolok adalah haluan (ujung depan) yang memanjang menonjol ke depan sebagai platform pemancing, dilengkapi pipa penyemprot air dan bak umpan hidup di tengah dek.',
+                clue: 'Ujung haluan memanjang menonjol ke depan sebagai tempat berdiri pemancing, dilengkapi semprotan air (sprayer) dan bak ikan umpan hidup di tengah.',
+                caseStudy: {
+                    title: 'Penangkapan Cakalang Ramah Lingkungan dengan Umpan Hidup & Semprotan Air',
+                    desc: 'Saat menemukan gerombolan cakalang, kru menebar ikan teri hidup dari bak palka dan menyalakan penyemprot air di haluan untuk mengaburkan pandangan ikan. Para pemancing berbaris di ujung haluan yang menjorok panjang dengan joran galah.'
+                },
+                hotspots: [
+                    {
+                        x: 13, y: 47,
+                        title: 'Haluan Menonjol & Platform Pemancing',
+                        desc: 'Identitas utama kapal huhate! Bagian haluan dibuat memanjang dan datar menjorok ke depan lengkap dengan pagar pengaman sebagai tempat berdirinya para pemancing.'
+                    },
+                    {
+                        x: 22, y: 63,
+                        title: 'Pipa Penyemprot Air (Water Sprayer)',
+                        desc: 'Pipa-pipa di sekeliling haluan menyemprotkan air ke permukaan laut agar ikan cakalang mengira ada gerombolan ikan kecil dan tidak melihat bayangan pemancing.'
+                    },
+                    {
+                        x: 47, y: 55,
+                        title: 'Bak Umpan Hidup (Live Bait Tank)',
+                        desc: 'Palka khusus berisi sirkulasi air laut di tengah dek untuk menjaga ikan umpan (teri/puri) tetap hidup hingga ditebar ke laut.'
+                    },
+                    {
+                        x: 72, y: 41,
+                        title: 'Anjungan (Wheelhouse)',
+                        desc: 'Terletak di bagian tengah-belakang dengan pandangan langsung ke arah haluan pemancing untuk memudahkan manuver mengikuti pergerakan ikan cakalang.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Joran Pancing Huhate & Semprotan Air di Haluan Kiri -->
+                    <line x1="72" y1="162" x2="32" y2="112" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="95" y1="162" x2="62" y2="108" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="118" y1="162" x2="92" y2="114" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Efek Semprotan Air (Water Sprayer) -->
+                    <path d="M55,178 Q35,195 25,222 M75,180 Q58,200 50,224 M95,182 Q82,202 76,225" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+
+                    <!-- Bak Umpan Hidup (Live Bait Tank) di Tengah Dek -->
+                    <rect x="235" y="160" width="95" height="25" rx="3" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.5"/>
+                    <line x1="266" y1="160" x2="266" y2="185" stroke="#0f172a" stroke-width="2"/>
+                    <line x1="298" y1="160" x2="298" y2="185" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Anjungan di Tengah-Belakang -->
+                    <rect x="375" y="138" width="110" height="47" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="392" y="106" width="74" height="34" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="386" y="101" width="86" height="6" rx="2" fill="#e11d48" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Tiang Antena -->
+                    <line x1="429" y1="101" x2="429" y2="70" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Jendela Anjungan -->
+                    <rect x="400" y="114" width="16" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="421" y="114" width="16" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="442" y="114" width="16" height="12" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+
+                    <!-- Lambung Kapal dengan Haluan Menonjol Panjang (Flying Bridge / Bow Platform) -->
+                    <path d="M26,162 L155,168 L175,185 L535,185 L542,230 L110,230 C92,208 75,188 26,168 Z" fill="#0369a1" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Pagar Platform Pemancing di Haluan -->
+                    <line x1="30" y1="152" x2="152" y2="158" stroke="#f8fafc" stroke-width="2.5"/>
+                    <line x1="45" y1="153" x2="45" y2="163" stroke="#f8fafc" stroke-width="2"/>
+                    <line x1="80" y1="155" x2="80" y2="165" stroke="#f8fafc" stroke-width="2"/>
+                    <line x1="115" y1="156" x2="115" y2="166" stroke="#f8fafc" stroke-width="2"/>
+                    <line x1="148" y1="158" x2="148" y2="168" stroke="#f8fafc" stroke-width="2"/>
+
+                    <!-- Garis Lambung & Lunas -->
+                    <path d="M92,190 L537,192 L538,198 L97,196 Z" fill="#fbbf24"/>
+                    <path d="M105,221 L541,221 L543,234 L112,234 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Buih Air -->
+                    <path class="water-foam" d="M22,234 Q160,228 310,235 T565,233" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'gillnetter',
+                name: 'Kapal Gillnetter',
+                localName: 'Kapal Jaring Insang',
+                badge: 'Jaring Insang',
+                bridgePos: 'Tengah / Belakang',
+                targetFish: 'Tenggiri, Tongkol, Bawal, Kakap',
+                overview: 'Kapal penangkap ikan berukuran kecil hingga sedang dengan dek kerja yang bersih dan terbuka. Dilengkapi drum penggulung jaring (net hauler/reel) atau kotak penyimpanan jaring insang yang tertata rapi agar lembaran jaring tidak kusut saat ditebar.',
+                clue: 'Ukuran sedang/kecil dengan dek kerja bersih, dilengkapi drum penggulung jaring silinder (net reel) dan pelampung penanda ujung jaring.',
+                caseStudy: {
+                    title: 'Menghadang Jalur Ruaya Ikan dengan Dinding Jaring Vertikal',
+                    desc: 'Nelayan membentangkan dinding jaring bermata seragam secara vertikal di jalur renang ikan tenggiri dan bawal menggunakan pelampung di bagian atas dan pemberat di bawah. Ikan terjerat pada bagian tutup insangnya saat mencoba menerobos.'
+                },
+                hotspots: [
+                    {
+                        x: 24, y: 55,
+                        title: 'Roller Haluan & Pemandu Jaring',
+                        desc: 'Rol pengarah di haluan membantu mengurangi gesekan saat menarik atau menebar lembaran jaring insang yang halus agar tidak robek.'
+                    },
+                    {
+                        x: 42, y: 49,
+                        title: 'Drum Penggulung Jaring (Net Hauler / Reel)',
+                        desc: 'Silinder gulungan besar berputar yang berfungsi menarik sekaligus menggulung jaring insang secara rapi ke atas dek.'
+                    },
+                    {
+                        x: 64, y: 43,
+                        title: 'Anjungan Kompak',
+                        desc: 'Anjungan berukuran ringkas di tengah-belakang kapal yang disesuaikan dengan dimensi kapal gillnetter skala kecil hingga menengah.'
+                    },
+                    {
+                        x: 82, y: 52,
+                        title: 'Pelampung Penanda (Dan Buoy)',
+                        desc: 'Tiang pelampung berbendera yang dipasang di ujung bentangan jaring insang sebagai penanda posisi jaring di permukaan laut.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tiang Sinyal & Lampu -->
+                    <line x1="205" y1="185" x2="205" y2="112" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="205" cy="108" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+
+                    <!-- Drum Penggulung Jaring (Net Hauler / Reel) -->
+                    <rect x="232" y="148" width="10" height="37" rx="2" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="282" y="148" width="10" height="37" rx="2" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="240" y="142" width="44" height="32" rx="6" fill="#10b981" stroke="#064e3b" stroke-width="2.5"/>
+                    <line x1="240" y1="152" x2="284" y2="152" stroke="#a7f3d0" stroke-width="2"/>
+                    <line x1="240" y1="162" x2="284" y2="162" stroke="#a7f3d0" stroke-width="2"/>
+
+                    <!-- Anjungan Kompak -->
+                    <rect x="335" y="140" width="95" height="45" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="348" y="110" width="66" height="32" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="342" y="105" width="78" height="6" rx="2" fill="#059669" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="356" y="117" width="16" height="11" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="378" y="117" width="16" height="11" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+
+                    <!-- Pelampung Bendera Penanda (Dan Buoy) di Buritan -->
+                    <line x1="485" y1="185" x2="485" y2="128" stroke="#1e293b" stroke-width="3"/>
+                    <polygon points="485,128 512,136 485,144" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                    <circle cx="485" cy="168" r="9" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+
+                    <!-- Lambung Kapal Sedang -->
+                    <path d="M85,172 L165,185 L515,185 L522,230 L125,230 C105,212 93,192 85,172 Z" fill="#047857" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M90,184 L517,191 L518,197 L95,191 Z" fill="#ffffff"/>
+                    <path d="M118,221 L521,221 L523,234 L126,234 Z" fill="#ea580c" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Buih Air -->
+                    <path class="water-foam" d="M75,234 Q185,228 310,235 T545,233" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'trawler',
+                name: 'Kapal Trawler',
+                localName: 'Kapal Pukat Hela',
+                badge: 'Pukat Hela',
+                bridgePos: 'Haluan / Depan',
+                targetFish: 'Udang, Ikan Demersal (Dasar), Cumi-cumi',
+                overview: 'Kapal bertenaga mesin besar untuk menarik (menghela) jaring kantong di kolom atau dasar perairan. Anjungan diletakkan jauh di depan, menyisakan dek belakang yang sangat luas dengan winch penarik baja serta tiang gawang kokoh (A-frame / gantry) di buritan.',
+                clue: 'Anjungan berada jauh di depan, dek belakang sangat terbuka dan luas, serta memiliki tiang gawang kokoh (gantry / A-frame) di ujung buritan.',
+                caseStudy: {
+                    title: 'Penghelaan Jaring Kantong Berpapan Pembuka (Otter Board) di Dasar Laut',
+                    desc: 'Kapal bertenaga dorong tinggi ini menarik jaring berbentuk kerucut besar dari buritan menggunakan dua kabel baja (warp) yang digulung oleh winch hidrolik dan ditopang tiang gawang raksasa di buritan.'
+                },
+                hotspots: [
+                    {
+                        x: 24, y: 39,
+                        title: 'Anjungan di Bagian Depan',
+                        desc: 'Anjungan ditempatkan di haluan agar bagian tengah hingga buritan kapal sepenuhnya menjadi dek kerja terbuka untuk menarik jaring kantong yang berat.'
+                    },
+                    {
+                        x: 50, y: 55,
+                        title: 'Trawl Winch (Mesin Penggulung Kabel Baja)',
+                        desc: 'Gulungan drum baja bertenaga hidrolik besar di tengah dek untuk menarik dan mengulur kawat penarik jaring (warp).'
+                    },
+                    {
+                        x: 70, y: 56,
+                        title: 'Dek Kerja Belakang Sangat Luas',
+                        desc: 'Area kerja terbuka untuk menyortir hasil tangkapan dasar laut dan memperbaiki jaring pukat hela.'
+                    },
+                    {
+                        x: 86, y: 36,
+                        title: 'Tiang Gawang Buritan (Stern Gantry / A-Frame)',
+                        desc: 'Ciri khas utama kapal trawler! Rangka baja berbentuk gawang atau huruf A yang kokoh di ujung buritan sebagai titik tumpu katrol penarik kantong jaring.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Anjungan (Wheelhouse) di Haluan / Depan -->
+                    <rect x="92" y="132" width="110" height="53" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="108" y="96" width="76" height="38" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <rect x="102" y="91" width="88" height="6" rx="2" fill="#4f46e5" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Tiang Radar Depan -->
+                    <line x1="146" y1="91" x2="146" y2="58" stroke="#1e293b" stroke-width="3.5"/>
+                    <line x1="130" y1="68" x2="162" y2="68" stroke="#f59e0b" stroke-width="3"/>
+                    <!-- Jendela Anjungan -->
+                    <rect x="115" y="104" width="17" height="13" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="137" y="104" width="17" height="13" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="159" y="104" width="17" height="13" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Cerobong Asap di Belakang Anjungan -->
+                    <rect x="208" y="114" width="20" height="71" rx="3" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+                    <rect x="208" y="122" width="20" height="9" fill="#1e293b"/>
+
+                    <!-- Trawl Winch (Penggulung Kawat Baja) -->
+                    <rect x="278" y="152" width="44" height="33" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+                    <circle cx="290" cy="168" r="11" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                    <circle cx="310" cy="168" r="11" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Tiang Gawang Buritan (Stern Gantry / A-Frame) -->
+                    <path d="M475,185 L498,92 L528,92 L536,185" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M475,185 L498,92 L528,92 L536,185" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Katrol Gantry & Kawat Hela -->
+                    <circle cx="513" cy="98" r="7" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+                    <line x1="315" y1="160" x2="513" y2="98" stroke="#475569" stroke-width="2.5"/>
+                    <line x1="513" y1="98" x2="565" y2="215" stroke="#475569" stroke-width="2.5" stroke-dasharray="4 2"/>
+
+                    <!-- Lambung Kapal Kokoh -->
+                    <path d="M38,166 L105,185 L542,185 L546,232 L82,232 C60,212 46,190 38,166 Z" fill="#312e81" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M43,179 L543,191 L544,197 L48,186 Z" fill="#ffffff"/>
+                    <path d="M76,221 L545,221 L547,235 L84,235 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Buih Air -->
+                    <path class="water-foam" d="M30,235 Q165,228 315,236 T565,234" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'bagan_perahu',
+                name: 'Bagan Perahu',
+                localName: 'Lift Net (Jaring Angkat)',
+                badge: 'Jaring Angkat',
+                bridgePos: 'Anjungan Tengah / Tanpa Rumah Kemudi Tinggi',
+                targetFish: 'Ikan Teri, Cumi-cumi, Kembung, Selar',
+                overview: 'Armada perikanan tradisional-modern khas Nusantara yang menggunakan lambung ganda (katamaran) atau perahu lebar dengan kerangka tinggi dari bambu/pipa baja. Dilengkapi deretan lampu sorot terang untuk mengumpulkan ikan fototaksis positif sebelum jaring diangkat.',
+                clue: 'Memiliki menara rangka bambu/pipa menjulang tinggi di atas perahu lebar/ganda dengan deretan lampu gantung untuk menarik perhatian ikan di malam hari.',
+                caseStudy: {
+                    title: 'Penangkapan Malam Hari Menggunakan Cahaya Lampu & Jaring Angkat',
+                    desc: 'Beroperasi pada malam gelap (bulan mati) dengan menyalakan puluhan lampu berdaya tinggi yang menggantung di rangka menara untuk memikat teri dan cumi-cumi berkumpul di bawah lambung, lalu jaring persegi diangkat secara vertikal.'
+                },
+                hotspots: [
+                    {
+                        x: 50, y: 22,
+                        title: 'Menara Rangka Bambu / Pipa Baja Tinggi',
+                        desc: 'Struktur rangka menjulang tinggi di atas perahu yang berfungsi menggantungkan jaring angkat (lift net) serta menopang instalasi lampu.'
+                    },
+                    {
+                        x: 36, y: 37,
+                        title: 'Deretan Lampu Pemikat Ikan',
+                        desc: 'Lampu-lampu terang digantung berjajar untuk menarik ikan-ikan kecil dan cumi-cumi yang tertarik pada cahaya (fototaksis positif) agar berkumpul di kolong perahu.'
+                    },
+                    {
+                        x: 64, y: 45,
+                        title: 'Rol Pemutar Jaring Angkat (Roller)',
+                        desc: 'Tuas atau rol pemutar manual/mekanis untuk menarik tali-tali sudut jaring angkat secara serentak dari dasar perairan ke permukaan.'
+                    },
+                    {
+                        x: 50, y: 67,
+                        title: 'Lambung Lebar / Katamaran (Perahu Ganda)',
+                        desc: 'Menggunakan dua lambung perahu yang dihubungkan dek papan lebar agar sangat stabil menahan menara tinggi dan memberi ruang luas di tengah untuk menurunkan jaring.'
+                    }
+                ],
+                svg: `
+                <svg viewBox="0 0 600 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cahaya Lampu Pancaran Kuning Lembut -->
+                    <polygon points="180,115 140,228 220,228" fill="#fef08a" opacity="0.35"/>
+                    <polygon points="300,115 255,228 345,228" fill="#fef08a" opacity="0.35"/>
+                    <polygon points="420,115 380,228 460,228" fill="#fef08a" opacity="0.35"/>
+
+                    <!-- Kerangka Menara Bambu / Pipa Baja Menjulang Tinggi -->
+                    <!-- Tiang Vertikal -->
+                    <line x1="155" y1="192" x2="175" y2="52" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="255" y1="192" x2="265" y2="45" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="345" y1="192" x2="335" y2="45" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="445" y1="192" x2="425" y2="52" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- Palang Horizontal Menara -->
+                    <line x1="145" y1="54" x2="455" y2="54" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="152" y1="98" x2="448" y2="98" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="160" y1="142" x2="440" y2="142" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Silang Penguat -->
+                    <line x1="175" y1="54" x2="255" y2="142" stroke="#b45309" stroke-width="2.5"/>
+                    <line x1="265" y1="54" x2="165" y2="142" stroke="#b45309" stroke-width="2.5"/>
+                    <line x1="335" y1="54" x2="435" y2="142" stroke="#b45309" stroke-width="2.5"/>
+                    <line x1="425" y1="54" x2="345" y2="142" stroke="#b45309" stroke-width="2.5"/>
+
+                    <!-- Deretan Lampu Gantung -->
+                    <g fill="#facc15" stroke="#854d0e" stroke-width="1.8">
+                        <line x1="180" y1="98" x2="180" y2="112" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="180" cy="115" r="6"/>
+                        <line x1="220" y1="98" x2="220" y2="112" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="220" cy="115" r="6"/>
+                        <line x1="300" y1="98" x2="300" y2="112" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="300" cy="115" r="7"/>
+                        <line x1="380" y1="98" x2="380" y2="112" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="380" cy="115" r="6"/>
+                        <line x1="420" y1="98" x2="420" y2="112" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="420" cy="115" r="6"/>
+                    </g>
+
+                    <!-- Pondok Kecil / Ruang Kontrol & Roller Jaring di Dek -->
+                    <rect x="275" y="156" width="50" height="36" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+                    <polygon points="270,156 300,143 330,156" fill="#0284c7" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Roller Pemutar -->
+                    <rect x="368" y="168" width="32" height="14" rx="4" fill="#16a34a" stroke="#052e16" stroke-width="2"/>
+
+                    <!-- Platform Dek Lebar & Lambung Katamaran (Dua Perahu) -->
+                    <rect x="115" y="188" width="370" height="10" rx="3" fill="#d97706" stroke="#0f172a" stroke-width="2.5"/>
+                    <!-- Lambung Kiri -->
+                    <path d="M105,198 L225,198 L215,232 L120,232 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Lambung Kanan -->
+                    <path d="M375,198 L495,198 L480,232 L385,232 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Jaring Angkat di Kolong Tengah -->
+                    <path d="M225,202 Q300,226 375,202" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="4 3"/>
+
+                    <!-- Buih Air -->
+                    <path class="water-foam" d="M90,234 Q200,228 300,235 T510,233" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        // ==========================================
+        // 2. SISTEM AUDIO SINTETIS (TONE.JS)
+        // ==========================================
+        let soundEnabled = true;
+        let synth = null;
+
+        async function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                synth.volume.value = -10;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            initAudio().then(() => {
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease('C5', '32n', now);
+                } else if (type === 'hotspot') {
+                    synth.triggerAttackRelease(['E5', 'G5'], '16n', now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.08);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.16);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('Eb4', '16n', now);
+                    synth.triggerAttackRelease('C4', '8n', now + 0.12);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.1);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.2);
+                    synth.triggerAttackRelease('C6', '4n', now + 0.3);
+                }
+            }).catch(() => {});
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ==========================================
+        // 3. NAVIGASI ANTAR TAMPILAN (VIEW ROUTER)
+        // ==========================================
+        const VIEWS = ['home', 'learn', 'quiz-menu', 'quiz-play', 'quiz-result'];
+
+        function switchView(targetView) {
+            playSound('click');
+            VIEWS.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+
+            const activeEl = document.getElementById(`view-${targetView}`);
+            if (activeEl) {
+                activeEl.classList.remove('hidden');
+                activeEl.classList.add('flex');
+            }
+
+            // Kembalikan warna langit ke cerah bila keluar dari level 2
+            const sky = document.getElementById('sky-backdrop');
+            if (targetView !== 'quiz-play') {
+                sky.className = 'absolute inset-0 bg-gradient-to-b from-sky-300/40 via-cyan-100/30 to-blue-200/40 transition-colors duration-700';
+            }
+
+            if (targetView === 'learn') {
+                renderLearnShip(currentLearnIndex, 0);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 4. MODE ENSIKLOPEDIA & EKSPLORASI
+        // ==========================================
+        let currentLearnIndex = 0;
+        let currentHotspotIndex = 0;
+
+        function initHomeAndLearnTabs() {
+            // Render pills di beranda
+            const homePills = document.getElementById('home-ship-pills');
+            homePills.innerHTML = SHIPS_DATA.map((ship, idx) => `
+                <button onclick="openShipInLearn(${idx})" class="flex flex-col items-center p-2.5 rounded-2xl bg-cyan-50/90 hover:bg-cyan-100 border border-cyan-200/80 transition-all text-center group">
+                    <div class="w-full h-10 mb-1 group-hover:scale-105 transition-transform">${ship.svg}</div>
+                    <span class="text-[11px] font-bold text-slate-800 leading-tight">${ship.name.replace('Kapal ', '')}</span>
+                </button>
+            `).join('');
+
+            // Render tabs di mode belajar
+            const learnTabs = document.getElementById('learn-ship-tabs');
+            learnTabs.innerHTML = SHIPS_DATA.map((ship, idx) => `
+                <button id="learn-tab-${idx}" onclick="renderLearnShip(${idx}, 0)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
+                    ${ship.name}
+                </button>
+            `).join('');
+        }
+
+        function openShipInLearn(index) {
+            currentLearnIndex = index;
+            switchView('learn');
+        }
+
+        function renderLearnShip(shipIdx, hotspotIdx = 0) {
+            currentLearnIndex = shipIdx;
+            currentHotspotIndex = hotspotIdx;
+            const ship = SHIPS_DATA[shipIdx];
+
+            // Update status aktif tab
+            SHIPS_DATA.forEach((_, idx) => {
+                const tab = document.getElementById(`learn-tab-${idx}`);
+                if (idx === shipIdx) {
+                    tab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-sm whitespace-nowrap';
+                } else {
+                    tab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-cyan-50 whitespace-nowrap';
+                }
+            });
+
+            // Isi info teks kapal
+            document.getElementById('learn-ship-badge').textContent = ship.badge;
+            document.getElementById('learn-ship-title').textContent = `${ship.name} (${ship.localName})`;
+            document.getElementById('learn-ship-overview').textContent = ship.overview;
+            document.getElementById('learn-ship-target').textContent = ship.targetFish;
+            document.getElementById('learn-ship-bridge').textContent = ship.bridgePos;
+            document.getElementById('learn-counter').textContent = `${shipIdx + 1} dari ${SHIPS_DATA.length} Armada`;
+
+            // Render SVG Kapal
+            document.getElementById('learn-svg-container').innerHTML = ship.svg;
+
+            // Render Hotspots interaktif di atas kapal
+            const hotspotsLayer = document.getElementById('learn-hotspots-layer');
+            hotspotsLayer.innerHTML = ship.hotspots.map((hs, idx) => {
+                const isSelected = idx === hotspotIdx;
+                return `
+                    <button
+                        onclick="selectHotspot(${idx})"
+                        style="left: ${hs.x}%; top: ${hs.y}%;"
+                        aria-label="Titik ${idx + 1}: ${hs.title}"
+                        class="absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-lg transition-transform cursor-pointer focus:outline-none ${
+                            isSelected
+                                ? 'bg-amber-400 text-slate-900 ring-4 ring-white scale-115 z-30'
+                                : 'bg-amber-500/95 hover:bg-amber-400 text-white ring-2 ring-white hotspot-pulse z-20'
+                        }">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            // Render tombol pil bagian di kartu kanan
+            const pillsContainer = document.getElementById('hotspot-pills');
+            pillsContainer.innerHTML = ship.hotspots.map((hs, idx) => `
+                <button onclick="selectHotspot(${idx})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                    idx === hotspotIdx
+                        ? 'bg-amber-400 text-slate-900 shadow-sm'
+                        : 'bg-slate-100 hover:bg-amber-100 text-slate-700'
+                }">
+                    ${idx + 1}. ${hs.title.split('(')[0].trim()}
+                </button>
+            `).join('');
+
+            updateHotspotDetailCard();
+        }
+
+        function selectHotspot(hsIdx) {
+            playSound('hotspot');
+            renderLearnShip(currentLearnIndex, hsIdx);
+        }
+
+        function updateHotspotDetailCard() {
+            const ship = SHIPS_DATA[currentLearnIndex];
+            const hs = ship.hotspots[currentHotspotIndex];
+            document.getElementById('hotspot-index-badge').textContent = `Titik ${currentHotspotIndex + 1} / ${ship.hotspots.length}`;
+            document.getElementById('hotspot-title').textContent = hs.title;
+            document.getElementById('hotspot-desc').textContent = hs.desc;
+        }
+
+        function prevLearnShip() {
+            playSound('click');
+            const prevIdx = (currentLearnIndex - 1 + SHIPS_DATA.length) % SHIPS_DATA.length;
+            renderLearnShip(prevIdx, 0);
+        }
+
+        function nextLearnShip() {
+            playSound('click');
+            const nextIdx = (currentLearnIndex + 1) % SHIPS_DATA.length;
+            renderLearnShip(nextIdx, 0);
+        }
+
+        // ==========================================
+        // 5. MODE GAME TANTANGAN (KUIS 3 LEVEL)
+        // ==========================================
+        let quizState = {
+            level: 1,
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            lives: 3,
+            combo: 0,
+            maxCombo: 0,
+            correctCount: 0,
+            answered: false
+        };
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(level) {
+            playSound('click');
+            const shuffledShips = shuffleArray(SHIPS_DATA);
+
+            quizState = {
+                level: level,
+                questions: shuffledShips,
+                currentIndex: 0,
+                score: 0,
+                lives: 3,
+                combo: 0,
+                maxCombo: 0,
+                correctCount: 0,
+                answered: false
+            };
+
+            switchView('quiz-play');
+
+            // Atur suasana visual khusus Level 2 (Siluet Senja Berkabus)
+            const sky = document.getElementById('sky-backdrop');
+            if (level === 2) {
+                sky.className = 'absolute inset-0 bg-gradient-to-b from-slate-800/75 via-amber-800/45 to-slate-900/70 transition-colors duration-700';
+            } else {
+                sky.className = 'absolute inset-0 bg-gradient-to-b from-sky-300/40 via-cyan-100/30 to-blue-200/40 transition-colors duration-700';
+            }
+
+            renderQuizQuestion();
+        }
+
+        function retryCurrentLevel() {
+            startQuiz(quizState.level);
+        }
+
+        function updateQuizHUD() {
+            const levelNames = {
+                1: 'Level 1 • Identifikasi Visual',
+                2: 'Level 2 • Mode Siluet Senja',
+                3: 'Level 3 • Cocokkan Ciri & Fungsi'
+            };
+            document.getElementById('quiz-level-badge').textContent = levelNames[quizState.level];
+            document.getElementById('quiz-progress-text').textContent = `Soal ${quizState.currentIndex + 1} dari ${quizState.questions.length}`;
+            document.getElementById('quiz-score-text').textContent = quizState.score;
+
+            // Render Nyawa (3 Hati)
+            const livesContainer = document.getElementById('quiz-lives-container');
+            let heartsHTML = '';
+            for (let i = 0; i < 3; i++) {
+                heartsHTML += i < quizState.lives
+                    ? '<span class="text-lg sm:text-xl transition-transform">❤️</span>'
+                    : '<span class="text-lg sm:text-xl opacity-25 grayscale">🖤</span>';
+            }
+            livesContainer.innerHTML = heartsHTML;
+
+            // Render Combo Streak
+            const comboBadge = document.getElementById('quiz-combo-badge');
+            if (quizState.combo >= 2) {
+                comboBadge.textContent = `🔥 Combo x${quizState.combo}!`;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function renderQuizQuestion() {
+            quizState.answered = false;
+            updateQuizHUD();
+
+            const targetShip = quizState.questions[quizState.currentIndex];
+            const visualStage = document.getElementById('quiz-visual-stage');
+            const caseStage = document.getElementById('quiz-case-stage');
+            const shipWrapper = document.getElementById('quiz-ship-wrapper');
+            const fogOverlay = document.getElementById('quiz-fog-overlay');
+            const feedbackPanel = document.getElementById('quiz-feedback-panel');
+
+            feedbackPanel.classList.add('hidden');
+
+            // Siapkan 4 opsi jawaban (1 benar + 3 pengecoh acak)
+            const distractors = shuffleArray(SHIPS_DATA.filter(s => s.id !== targetShip.id)).slice(0, 3);
+            const options = shuffleArray([targetShip, ...distractors]);
+
+            if (quizState.level === 1 || quizState.level === 2) {
+                visualStage.classList.remove('hidden');
+                caseStage.classList.add('hidden');
+
+                document.getElementById('quiz-svg-container').innerHTML = targetShip.svg;
+
+                if (quizState.level === 1) {
+                    visualStage.className = 'relative w-full bg-gradient-to-b from-sky-200 via-cyan-100 to-blue-500 p-4 sm:p-6 flex flex-col items-center justify-center transition-all duration-500';
+                    shipWrapper.classList.remove('ship-silhouette');
+                    fogOverlay.classList.add('hidden');
+                    document.getElementById('quiz-visual-hint').textContent = `💡 Ciri Khas: ${targetShip.clue}`;
+                    document.getElementById('quiz-question-text').textContent = 'Berdasarkan bentuk lambung dan peralatan di atas dek, kapal apakah ini?';
+                } else {
+                    // Level 2: Siluet Senja
+                    visualStage.className = 'relative w-full bg-gradient-to-b from-amber-500 via-orange-600 to-slate-900 p-4 sm:p-6 flex flex-col items-center justify-center transition-all duration-500';
+                    shipWrapper.classList.add('ship-silhouette');
+                    fogOverlay.classList.remove('hidden');
+                    document.getElementById('quiz-visual-hint').textContent = '🌫️ Kapal terlihat dalam siluet senja! Perhatikan profil luar, tiang, dan letak anjungannya.';
+                    document.getElementById('quiz-question-text').textContent = 'Identifikasi jenis kapal penangkap ikan dari siluet profil luarnya!';
+                }
+            } else {
+                // Level 3: Studi Kasus Operasi & Fungsi
+                visualStage.classList.add('hidden');
+                caseStage.classList.remove('hidden');
+
+                document.getElementById('quiz-case-title').textContent = targetShip.caseStudy.title;
+                document.getElementById('quiz-case-desc').textContent = targetShip.caseStudy.desc;
+                document.getElementById('quiz-question-text').textContent = `Target ikan utama: ${targetShip.targetFish}. Armada kapal manakah yang dirancang untuk operasi ini?`;
+            }
+
+            // Render 4 tombol pilihan
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsGrid.innerHTML = options.map((opt, idx) => `
+                <button
+                    id="opt-btn-${opt.id}"
+                    onclick="submitQuizAnswer('${opt.id}')"
+                    class="w-full p-4 rounded-2xl bg-slate-50 hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-400 text-left flex items-center gap-3.5 transition-all cursor-pointer group">
+                    <span class="w-9 h-9 rounded-xl bg-white border border-slate-300 group-hover:bg-cyan-600 group-hover:text-white group-hover:border-cyan-600 font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base block">${opt.name}</span>
+                        <span class="text-xs text-slate-500 font-medium">${opt.localName}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function submitQuizAnswer(selectedId) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+
+            const targetShip = quizState.questions[quizState.currentIndex];
+            const isCorrect = selectedId === targetShip.id;
+
+            // Jika Level 2, buka siluet agar pemain bisa melihat wujud asli kapal saat evaluasi
+            if (quizState.level === 2) {
+                document.getElementById('quiz-ship-wrapper').classList.remove('ship-silhouette');
+                document.getElementById('quiz-fog-overlay').classList.add('hidden');
+            }
+
+            // Nonaktifkan semua tombol opsi & beri warna indikator
+            const allBtns = document.querySelectorAll('#quiz-options-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-cyan-50', 'hover:border-cyan-400', 'cursor-pointer');
+            });
+
+            const selectedBtn = document.getElementById(`opt-btn-${selectedId}`);
+            const correctBtn = document.getElementById(`opt-btn-${targetShip.id}`);
+
+            const feedbackPanel = document.getElementById('quiz-feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackHeading = document.getElementById('feedback-heading');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                playSound('correct');
+                quizState.combo += 1;
+                if (quizState.combo > quizState.maxCombo) quizState.maxCombo = quizState.combo;
+                quizState.correctCount += 1;
+
+                const bonusCombo = (quizState.combo - 1) * 25;
+                const earnedPoints = 100 + bonusCombo;
+                quizState.score += earnedPoints;
+
+                correctBtn.className = 'w-full p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-left flex items-center gap-3.5 shadow-sm';
+                feedbackPanel.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-2 bg-emerald-50/90 border-emerald-300';
+                feedbackIcon.textContent = '✅';
+                feedbackHeading.className = 'font-bold text-base sm:text-lg mb-1 text-emerald-900';
+                feedbackHeading.textContent = `Tepat Sekali! (+${earnedPoints} Poin)`;
+                feedbackExplanation.textContent = `Benar, ini adalah ${targetShip.name} (${targetShip.localName}). ${targetShip.overview}`;
+            } else {
+                playSound('wrong');
+                quizState.combo = 0;
+                quizState.lives -= 1;
+
+                selectedBtn.className = 'w-full p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-left flex items-center gap-3.5';
+                correctBtn.className = 'w-full p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-left flex items-center gap-3.5';
+
+                feedbackPanel.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-2 bg-rose-50/90 border-rose-300';
+                feedbackIcon.textContent = '❌';
+                feedbackHeading.className = 'font-bold text-base sm:text-lg mb-1 text-rose-900';
+                feedbackHeading.textContent = `Kurang Tepat! Jawaban yang benar adalah ${targetShip.name}`;
+                feedbackExplanation.textContent = `Perhatikan ciri fisiknya: ${targetShip.clue} Posisi anjungannya berada di ${targetShip.bridgePos.toLowerCase()}.`;
+            }
+
+            updateQuizHUD();
+            feedbackPanel.classList.remove('hidden');
+
+            // Ubah teks tombol lanjut jika soal habis atau nyawa habis
+            const nextBtn = document.getElementById('btn-next-question');
+            if (quizState.lives <= 0 || quizState.currentIndex + 1 >= quizState.questions.length) {
+                nextBtn.textContent = 'Lihat Hasil & Gelar Maritim 🏆';
+            } else {
+                nextBtn.textContent = 'Lanjut Soal Berikutnya →';
+            }
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (quizState.lives <= 0 || quizState.currentIndex + 1 >= quizState.questions.length) {
+                showQuizResult();
+            } else {
+                quizState.currentIndex += 1;
+                renderQuizQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            playSound('win');
+            switchView('quiz-result');
+
+            const totalQ = quizState.questions.length;
+            const correct = quizState.correctCount;
+            let rankTitle = 'Kadet Maritim';
+            let rankDesc = 'Langkah awal yang baik! Pelajari kembali ciri anjungan dan alat tangkap setiap kapal di menu Ensiklopedia.';
+            let rankIcon = '⚓';
+
+            if (correct === totalQ && quizState.lives === 3) {
+                rankTitle = 'Laksamana Armada Nusantara';
+                rankDesc = 'Sempurna tanpa cela! Ketajaman pengamatanmu terhadap bentuk lambung, anjungan, dan alat tangkap kapal perikanan setara pakar kelautan.';
+                rankIcon = '👑';
+            } else if (correct >= 5) {
+                rankTitle = 'Nakhoda Ulung';
+                rankDesc = 'Luar biasa! Kamu mampu membedakan profil arsitektur kapal penangkap ikan dengan sangat akurat.';
+                rankIcon = '🎖️';
+            } else if (correct >= 3) {
+                rankTitle = 'Perwira Navigasi Laut';
+                rankDesc = 'Bagus! Kamu sudah mengenali sebagian besar ciri utama kapal perikanan Nusantara.';
+                rankIcon = '🧭';
+            }
+
+            document.getElementById('result-badge-icon').textContent = rankIcon;
+            document.getElementById('result-rank-title').textContent = rankTitle;
+            document.getElementById('result-rank-desc').textContent = rankDesc;
+            document.getElementById('result-final-score').textContent = quizState.score;
+            document.getElementById('result-correct-count').textContent = `${correct}/${totalQ}`;
+            document.getElementById('result-max-combo').textContent = `x${Math.max(1, quizState.maxCombo)}`;
+        }
+
+        // Inisialisasi aplikasi saat halaman siap
+        window.onload = function () {
+            initHomeAndLearnTabs();
+        };
+    </script>
+</body>
+</html>
